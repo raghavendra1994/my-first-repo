@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Portfolio</title>
+
+    <style>
+        :root {
+            /* Define Color Variables */
+            --color-bg: #ffffff;
+            --color-text: #333333;
+            --color-primary: #007bff;
+            --color-primary-dark: #0056b3;
+            --color-card-bg: #f8f8f8;
+            --color-border: #eeeeee;
+        }
+
+        /* Dark Mode Override */
+        body.dark-mode {
+            --color-bg: #1a1a2e;
+            --color-text: #e0e0e0;
+            --color-primary: #94d2bd;
+            --color-primary-dark: #7aada1;
+            --color-card-bg: #2c2c44;
+            --color-border: #3a3a5a;
+        }
+
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            margin-left: 25px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        #mode-toggle {
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--color-text);
+            font-size: 1.2rem;
+        }
+
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        #hero p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        body.dark-mode #hero p {
+            color: #b0b0b0;
+        }
+
+        .cta-button {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-primary-dark);
+        }
+
+        /* Projects Section */
+        #work {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        #work h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--color-card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card h3 {
+            color: var(--color-primary);
+            margin-top: 0;
+        }
+
+        .project-card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        /* About/Contact - Simple Padding */
+        #about, #contact {
+            padding: 60px 0;
+        }
+
+        #about h2, #contact h2 {
+             font-size: 2.5rem;
+             text-align: center;
+             margin-bottom: 40px;
+        }
+
+        /* Animation Classes (Animate on Scroll) */
+        .aos-init {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">YOUR NAME</a>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#work">Work</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button id="mode-toggle" title="Toggle Dark/Light Mode">💡</button>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="container">
+        <h1 class="aos-init">Hello, I'm **[Your Name]**</h1>
+        <p class="aos-init">A Vanilla JavaScript Developer focused on clean code and stunning UI/UX.</p>
+        <a href="#work" class="cta-button aos-init">View My Projects</a>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="aos-init">About Me</h2>
+        <div class="aos-init">
+            <p>I specialize in building fast, responsive, and accessible web applications without relying on heavy frameworks. My passion is mastering the fundamentals: HTML semantics, modern CSS (Flexbox/Grid), and efficient Vanilla JS for dynamic interactions.</p>
+            <h3>Skills</h3>
+            <ul>
+                <li>HTML5 & Semantic Markup</li>
+                <li>CSS3, Flexbox & Grid</li>
+                <li>Vanilla JavaScript (ES6+)</li>
+                <li>Responsive Design</li>
+                <li>Git & GitHub</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="container">
+            <h2 class="aos-init">My Featured Work</h2>
+            <div class="project-grid">
+
+                <div class="project-card aos-init">
+                    <h3>Vanilla JS Calculator</h3>
+                    <p>A fully functional, responsive calculator built using DOM manipulation and pure JavaScript logic.</p>
+                    <a href="#" target="_blank">Live Demo &rarr;</a>
+                </div>
+
+                <div class="project-card aos-init">
+                    <h3>CSS Grid Portfolio Layout</h3>
+                    <p>Showcasing a complex, adaptive layout using advanced CSS Grid and custom variables for styling.</p>
+                    <a href="#" target="_blank">Live Demo &rarr;</a>
+                </div>
+
+                <div class="project-card aos-init">
+                    <h3>Interactive To-Do List</h3>
+                    <p>A classic project demonstrating local storage integration and dynamic rendering with Vanilla JS.</p>
+                    <a href="#" target="_blank">Live Demo &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2 class="aos-init">Get In Touch</h2>
+        <div class="aos-init" style="text-align: center;">
+            <p>I am currently open to new opportunities and collaborations.</p>
+            <a href="mailto:your.email@example.com" class="cta-button">Email Me</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="text-align: center; padding: 20px 0; border-top: 1px solid var(--color-border); font-size: 0.9rem;">
+            &copy; <span id="current-year"></span> Your Name. Built with Vanilla HTML, CSS, & JS.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // --- 1. Smooth Scrolling for Navigation ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Only apply smooth scroll if it's a link to a section on the same page
+                    if (this.getAttribute('href').length > 1) {
+                         e.preventDefault();
+                         document.querySelector(this.getAttribute('href')).scrollIntoView({
+                             behavior: 'smooth'
+                         });
+                    }
+                });
+            });
+
+            // --- 2. Dark/Light Mode Toggle ---
+            const toggleButton = document.getElementById('mode-toggle');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            // Set initial mode based on preference or localStorage
+            const savedMode = localStorage.getItem('mode');
+            if (savedMode === 'dark' || (!savedMode && prefersDark)) {
+                document.body.classList.add('dark-mode');
+            }
+
+            toggleButton.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                // Save preference to localStorage
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('mode', 'dark');
+                } else {
+                    localStorage.setItem('mode', 'light');
+                }
+            });
+
+            // --- 3. Animate On Scroll (AOS) with Intersection Observer ---
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('aos-animate');
+                        // Optional: stop observing after animation runs once
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with the 'aos-init' class
+            document.querySelectorAll('.aos-init').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
